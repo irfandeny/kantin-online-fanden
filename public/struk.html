@@ -33,9 +33,11 @@
       wadah.innerHTML = `
         <p>No. pesanan: <strong id="struk-id">#${p.id}</strong></p>
         <p>Pembeli: <strong>${p.nama_pembeli}</strong></p>
+        ${p.mahasiswa ? '<p><em>Diskon Mahasiswa UMM</em></p>' : ''}
         <table class="rincian">
           ${baris}
           <tr class="garis"><td>Subtotal</td><td id="struk-subtotal">${formatRupiah(p.subtotal)}</td></tr>
+          <tr id="struk-diskon" ${p.mahasiswa ? '' : 'style="display: none;"'}><td>Diskon Mahasiswa UMM</td><td id="struk-diskon-amount">${formatRupiah(p.diskon)}</td></tr>
           <tr><td>Pajak (10%)</td><td id="struk-pajak">${formatRupiah(p.pajak)}</td></tr>
           <tr><td>Biaya layanan</td><td id="struk-biaya-layanan">${formatRupiah(p.biaya_layanan)}</td></tr>
           <tr class="total"><td>Total</td><td id="struk-total">${formatRupiah(p.total)}</td></tr>
